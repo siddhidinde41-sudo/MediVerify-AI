@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}MediVerify{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="{{ url_for('dashboard') }}">
+        <span class="brand-icon">M</span>
+        <span><strong>MediVerify</strong><small>Medicine Authentication</small></span>
+      </a>
+      <nav class="side-nav" aria-label="Main navigation">
+        <a class="{% if active_page == 'dashboard' %}active{% endif %}" href="{{ url_for('dashboard') }}"><span>▦</span>Dashboard</a>
+        <a class="{% if active_page == 'verify' %}active{% endif %}" href="{{ url_for('verify_page') }}"><span>⌕</span>Verify Medicine</a>
+        <a class="{% if active_page == 'history' %}active{% endif %}" href="{{ url_for('history_page') }}"><span>◷</span>History</a>
+        <a class="{% if active_page == 'medicines' %}active{% endif %}" href="{{ url_for('medicines_page') }}"><span>▤</span>Medicine Database</a>
+        <a class="{% if active_page == 'report' %}active{% endif %}" href="{{ url_for('report_page') }}"><span>⚑</span>Report Fake</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="protected">◇ &nbsp;Protected by MediVerify</div>
+        <div class="user-menu"><span class="avatar">{{ session.get('username', 'U')[0]|upper }}</span><span>{{ session.get('username', 'User') }}<small>{{ session.get('role', 'user')|title }}</small></span><a href="{{ url_for('logout') }}" title="Sign out">↗</a></div>
+      </div>
+    </aside>
+    <main class="main-content">
+      <header class="mobile-header">
+        <button class="icon-button" id="menuToggle" aria-label="Open menu">☰</button>
+        <strong>MediVerify</strong>
+        <a href="{{ url_for('logout') }}">Sign out</a>
+      </header>
+      <section class="page-content">{% block content %}{% endblock %}</section>
+    </main>
+  </div>
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+  <script>
+    document.getElementById("menuToggle")?.addEventListener("click", () => document.getElementById("sidebar").classList.toggle("open"));
+    window.showToast = function (message, kind = "error") {
+      const region = document.getElementById("toastRegion");
+      const toast = document.createElement("div");
+      toast.className = `toast ${kind}`;
+      toast.textContent = message;
+      region.appendChild(toast);
+      setTimeout(() => toast.remove(), 4200);
+    };
+    window.apiRequest = async function (url, options = {}) {
+      options.headers = Object.assign({}, options.headers || {}, {
+        "X-CSRF-Token": document.querySelector('meta[name="csrf-token"]')?.content || ""
+      });
+      const response = await fetch(url, options);
+      const body = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(body.error || `Request failed (${response.status})`);
+      return body;
+    };
+  </script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

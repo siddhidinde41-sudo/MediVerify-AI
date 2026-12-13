@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in | MediVerify</title><link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="auth-page">
+  <main class="auth-card">
+    <a class="brand auth-brand" href="{{ url_for('login') }}"><span class="brand-icon">M</span><span><strong>MediVerify</strong><small>Medicine Authentication</small></span></a>
+    <p class="eyebrow">WELCOME BACK</p><h1>Sign in to your account</h1>
+    <p class="muted">Verify medicines and keep track of your checks.</p>
+    {% if error %}<div class="inline-error">{{ error }}</div>{% endif %}
+    <form method="post" class="form-stack">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <label>Username or email<input name="identifier" type="text" autocomplete="username" required placeholder="admin or you@example.com"></label>
+      <label>Password<input name="password" type="password" autocomplete="current-password" required placeholder="Your password"></label>
+      <button class="button primary full" type="submit">Sign in</button>
+    </form>
+    <p class="auth-footer">New to MediVerify? <a href="{{ url_for('register') }}">Create an account</a></p>
+  </main>
+</body>
+</html>

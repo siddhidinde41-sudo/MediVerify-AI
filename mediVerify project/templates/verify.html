@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Verify Medicine | MediVerify{% endblock %}
+{% block content %}
+<div class="page-heading"><p class="eyebrow">AUTHENTICITY CHECK</p><h1>Verify a medicine</h1><p class="muted">Upload a clear label photo or capture one with your camera.</p></div>
+<section class="panel verify-panel">
+  <div class="tabs" role="tablist"><button class="tab active" data-tab="upload" role="tab">▧ &nbsp;Upload Image</button><button class="tab" data-tab="camera" role="tab">◎ &nbsp;Scan with Camera</button></div>
+  <div class="tab-content" id="uploadTab">
+    <label class="drop-zone" id="dropZone"><input type="file" id="imageInput" accept="image/*" hidden><span class="upload-icon">↑</span><strong>Drop a medicine label image here</strong><span class="muted">or <span class="text-link">browse files</span> · PNG, JPG up to 10 MB</span></label>
+    <img id="imagePreview" class="image-preview hidden" alt="Selected medicine label preview">
+    <div class="button-row"><button class="button primary" id="extractButton" disabled>Extract label details</button><button class="button secondary hidden" id="scanBarcodeButton" type="button">Read barcode</button></div>
+  </div>
+  <div class="tab-content hidden" id="cameraTab">
+    <div class="camera-frame"><video id="cameraVideo" autoplay playsinline></video><canvas id="cameraCanvas" class="hidden"></canvas><div id="cameraPlaceholder" class="camera-placeholder">Camera preview will appear here</div></div>
+    <div class="button-row"><button class="button secondary" id="startCamera">Start camera</button><button class="button primary" id="captureButton" disabled>Capture label</button></div>
+  </div>
+  <div id="loadingState" class="loading-state hidden"><span class="spinner"></span><span>Reading label…</span></div>
+  <div id="uploadWarning" class="notice warning hidden"></div>
+  <form id="verifyForm" class="extracted-form hidden">
+    <div class="section-divider"><div><h2>Review extracted details</h2><p class="muted">Correct any fields before verifying.</p></div><span class="confidence-label" id="ocrConfidence"></span></div>
+    <section id="medicineAssistant" class="assistant-panel hidden" aria-live="polite">
+      <div class="assistant-heading"><div><p class="eyebrow">LABEL REVIEW</p><h2>Smart AI Medicine Assistant</h2></div><span id="assistantStatus" class="badge info"></span></div>
+      <p class="muted assistant-disclaimer">Matching scores compare label text with the local catalogue. They are not authenticity confidence or proof of genuine medicine.</p>
+      <div id="assistantFields" class="assistant-fields"></div>
+      <div id="assistantCandidates" class="assistant-candidates"></div>
+      <label class="assistant-confirm"><input id="assistantReviewed" type="checkbox"> I reviewed the original OCR values and any suggestions against the medicine package.</label>
+      <p id="assistantConfirmationStatus" class="muted assistant-confirmation">Confirmation pending.</p>
+    </section>
+    <div class="form-grid">
+      <label>Medicine name<input name="name" required placeholder="e.g. Amoxicillin 500 mg"></label>
+      <label>Batch number<input name="batch_number" placeholder="e.g. MV00000001"></label>
+      <label>Manufacturer<input name="manufacturer" placeholder="e.g. Cipla"></label>
+      <label>Manufacturing date<input name="mfg_date" placeholder="e.g. 06/2025"></label>
+      <label>Expiry date<input name="expiry_date" placeholder="e.g. 06/2027"></label>
+    </div>
+    <input type="hidden" name="ocr_confidence" value="0"><input type="hidden" name="image_path">
+    <label class="checkbox-label"><input type="checkbox" name="barcode_present"> Barcode was readable</label>
+    <button class="button primary" type="submit">Verify medicine</button>
+  </form>
+</section>
+<section class="result-card hidden" id="verificationResult" aria-live="polite"></section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/camera.js') }}"></script>
+<script src="{{ url_for('static', filename='js/verify.js') }}"></script>
+{% endblock %}

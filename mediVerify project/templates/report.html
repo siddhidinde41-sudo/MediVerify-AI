@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Report a Medicine | MediVerify{% endblock %}
+{% block content %}
+<div class="page-heading"><p class="eyebrow">COMMUNITY SAFETY</p><h1>Report a suspicious medicine</h1><p class="muted">Share product details so the report can be reviewed.</p></div>
+<section class="panel report-panel">
+  <div id="reportSuccess" class="notice success hidden"></div>
+  <form id="reportForm" class="form-stack">
+    <div class="form-grid"><label>Medicine name<input name="medicine_name" required placeholder="Name printed on the package"></label><label>Batch number<input name="batch_number" placeholder="Batch or lot number"></label><label>Manufacturer<input name="manufacturer" placeholder="Manufacturer on label"></label><label>Location<input name="location" placeholder="City, region, or pharmacy"></label></div>
+    <label>Description<textarea name="description" rows="5" placeholder="What made this medicine seem suspicious?"></textarea></label>
+    <label>Photo (optional)<input name="image" type="file" accept="image/*"></label>
+    <div><button class="button primary" type="submit">Submit report</button></div>
+  </form>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/report.js') }}"></script>{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Medicine Database | MediVerify{% endblock %}
+{% block content %}
+<div class="page-heading heading-row"><div><p class="eyebrow">REFERENCE LIBRARY</p><h1>Medicine database</h1><p class="muted">Browse registered products and their manufacturer details.</p></div>{% if session.get('role') == 'admin' %}<button class="button primary" id="addMedicine">＋ Add medicine</button>{% endif %}</div>
+<section class="panel table-panel">
+  <div class="filter-row"><label class="search-field">⌕ <input id="medicineSearch" type="search" placeholder="Search medicines"></label><select id="categoryFilter" aria-label="Filter by category"><option value="">All categories</option></select></div>
+  <div class="table-wrap"><table><thead><tr><th>Medicine</th><th>Generic name</th><th>Batch</th><th>Manufacturer</th><th>Category</th><th>Expiry</th>{% if session.get('role') == 'admin' %}<th>Actions</th>{% endif %}</tr></thead><tbody id="medicineRows"><tr><td colspan="7" class="empty-state">Loading medicines…</td></tr></tbody></table></div>
+</section>
+{% if session.get('role') == 'admin' %}
+<div class="modal-backdrop hidden" id="medicineModal"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="panel-heading"><h2 id="modalTitle">Add medicine</h2><button class="icon-button" id="closeModal" type="button">×</button></div>
+  <form id="medicineForm" class="form-grid">
+    <input type="hidden" name="id">
+    <label>Medicine name<input name="name" required></label><label>Generic name<input name="generic_name" required></label>
+    <label>Batch number<input name="batch_number" required></label><label>Manufacturer<input name="manufacturer" required></label>
+    <label>Category<select name="category" required></select></label><label>Manufacture date<input name="mfg_date" type="date" required></label>
+    <label>Expiry date<input name="expiry_date" type="date" required></label><label>Barcode<input name="barcode" required></label>
+    <div class="modal-actions"><button class="button secondary" id="cancelModal" type="button">Cancel</button><button class="button primary" type="submit">Save medicine</button></div>
+  </form>
+</section></div>
+{% endif %}
+{% endblock %}
+{% block scripts %}<script>window.canManageMedicines = {{ 'true' if session.get('role') == 'admin' else 'false' }};</script><script src="{{ url_for('static', filename='js/medicines.js') }}"></script>{% endblock %}

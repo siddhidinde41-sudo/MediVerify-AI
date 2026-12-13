@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Verification History | MediVerify{% endblock %}
+{% block content %}
+<div class="page-heading"><p class="eyebrow">ACTIVITY</p><h1>Verification history</h1><p class="muted">Review medicine checks recorded by MediVerify.</p></div>
+<section class="panel table-panel">
+  <div class="filter-row"><label class="search-field">⌕ <input id="historySearch" type="search" placeholder="Search name, batch, manufacturer"></label><select id="resultFilter" aria-label="Filter by result"><option value="">All results</option><option value="genuine">Genuine</option><option value="suspicious">Suspicious</option><option value="fake">Fake</option><option value="unknown">Unknown</option></select></div>
+  <div class="table-wrap"><table><thead><tr><th>Medicine</th><th>Batch Number</th><th>Manufacturer</th><th>Result</th><th>Confidence</th><th>Date</th></tr></thead><tbody id="historyRows"><tr><td colspan="6" class="empty-state">Loading history…</td></tr></tbody></table></div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/history.js') }}"></script>{% endblock %}
