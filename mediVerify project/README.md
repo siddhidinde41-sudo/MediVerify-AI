@@ -252,7 +252,15 @@ All API routes require a logged-in session. Anonymous API requests receive HTTP 
 
 ## Screenshots
 
-No screenshot assets are currently included. After starting the app, capture the dashboard, verification/review panel, and history page if screenshots are needed for a presentation. Do not include real patient, customer, or private label data in screenshots.
+These screenshots show the running application without personal or patient data.
+
+### Sign-in
+
+![MediVerify sign-in page](screenshots/login.png)
+
+### Create account
+
+![MediVerify account registration page](screenshots/register.png)
 
 ## Limitations
 
